@@ -1,0 +1,102 @@
+{
+  "manifestVersion": 1,
+  "id": "com.serpent.spine2d",
+  "version": "2.0.7",
+  "name": "Spine2D Preview",
+  "description": "Preview and play Spine2D skeletal animations (.skel / .json + .atlas + textures) inline in the Serpent inspector.",
+  "locales": {
+    "en": {
+      "name": "Spine2D Preview",
+      "description": "Preview and play Spine2D skeletal animations (.skel / .json + .atlas + textures) inline in the Serpent inspector."
+    },
+    "zh-CN": {
+      "name": "Spine2D 角色动画预览",
+      "description": "选中 Spine 骨骼文件（.skel / .json）或 .atlas 即可在 Serpent 检查器中直接预览与播放动画，支持 3.5–3.7 与 3.8 / 4.0 / 4.1 / 4.2 / 4.3。"
+    }
+  },
+  "author": "Serpent Community",
+  "license": "MIT",
+  "engines": {
+    "serpent": ">=0.1.0 <1.0.0",
+    "pluginApi": 1
+  },
+  "runtime": {
+    "mode": "unrestricted",
+    "entry": "entry/main.mjs",
+    "instanceScope": "library"
+  },
+  "ui": {
+    "entry": "entry/ui/index.html"
+  },
+  "permissions": [
+    "library.read",
+    "asset.read",
+    "content.read",
+    "storage.read",
+    "storage.write",
+    "ui.inspector",
+    "ui.dialogs",
+    "ui.notify"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "spine-io",
+        "title": "Spine2D: preview file bridge (internal)"
+      },
+      {
+        "id": "open-viewer",
+        "title": "打开 Spine2D 动画预览",
+        "when": "selection.assetCount >= 1",
+        "enablement": "library.open"
+      }
+    ],
+    "menus": {
+      "asset": [
+        {
+          "command": "open-viewer",
+          "group": "preview",
+          "when": "selection.assetCount == 1"
+        }
+      ]
+    },
+    "toolbar": [],
+    "inspector": [
+      {
+        "id": "spine-inspector-open",
+        "command": "open-viewer",
+        "title": "Spine2D 动画预览"
+      }
+    ],
+    "viewerActions": [
+      {
+        "id": "spine-viewer-open",
+        "command": "open-viewer",
+        "title": "Spine2D 预览"
+      }
+    ],
+    "shortcuts": [],
+    "views": [
+      {
+        "id": "spine-inspector-view",
+        "title": "Spine2D 动画预览",
+        "location": "inspector",
+        "entry": "entry/ui/index.html"
+      }
+    ],
+    "dialogs": [
+      {
+        "id": "spine-dialog",
+        "title": "Spine2D 角色动画预览",
+        "entry": "entry/ui/index.html",
+        "width": 960,
+        "height": 720
+      }
+    ],
+    "settings": [],
+    "hooks": [],
+    "jobs": [],
+    "providers": [],
+    "themes": []
+  }
+}
