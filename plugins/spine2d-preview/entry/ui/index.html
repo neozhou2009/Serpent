@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spine2D Preview</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <div class="toolbar">
+      <div class="row">
+        <button id="btn-play" type="button" class="icon" title="播放 / 暂停 (空格)">❚❚</button>
+        <select id="anim-select" class="grow" title="动画"></select>
+        <button id="btn-loop" type="button" class="icon active" title="循环">↻</button>
+        <select id="speed-select" title="播放速度">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+      </div>
+      <div class="row">
+        <select id="skin-select" class="grow" title="皮肤"></select>
+        <select id="bg-select" title="背景">
+          <option value="checker">棋盘</option>
+          <option value="dark">深色</option>
+          <option value="gray">灰色</option>
+          <option value="light">浅色</option>
+        </select>
+        <button id="btn-debug" type="button" class="icon" title="显示骨骼">骨</button>
+        <button id="btn-reset" type="button" class="icon" title="重置视角 (双击画面)">⌖</button>
+        <button id="btn-expand" type="button" class="icon" title="大窗预览">⤢</button>
+      </div>
+    </div>
+
+    <div class="stage bg-checker" id="stage">
+      <div class="message" id="message">
+        <div class="message-title" id="message-title">Spine2D 预览</div>
+        <div class="message-detail" id="message-detail">选中 .skel / .json / .atlas 文件即可预览</div>
+        <div class="progress hidden" id="progress"><div id="progress-bar"></div></div>
+      </div>
+      <div class="status" id="status"></div>
+    </div>
+  </div>
+
+  <script src="./legacy-binary.js"></script>
+  <script src="./viewer.js"></script>
+</body>
+</html>
